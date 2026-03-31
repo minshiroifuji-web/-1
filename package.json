@@ -1,0 +1,13 @@
+{
+  "name": "yoi-pharmacy-web",
+  "version": "0.1.0",
+  "description": "YOI PHARMACY official website",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "nano-banana": "^0.0.0"
+  }
+}
