@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>みんなの薬局 白井冨士店 | YOIファーマシー株式会社</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    /* ===== VARIABLES ===== */
+    :root {
+      --green-dark:  #2d6e2d;
+      --green-mid:   #3a8a3a;
+      --green-light: #e8f5e9;
+      --green-pale:  #f0faf0;
+      --orange:      #e8920a;
+      --red:         #c0392b;
+      --red-light:   #fdf0f0;
+      --white:       #ffffff;
+      --text-dark:   #1a1a1a;
+      --text-mid:    #444;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .header-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .header-logo .brand { font-size: 18px; font-weight: 700; letter-spacing: 2px; }
+    .header-logo .sub   { font-size: 11px; opacity: 0.8; letter-spacing: 1px; }
+    nav { display: flex; gap: 28px; }
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+      transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 1; text-decoration: underline; }
+
+    /* ===== ORANGE ACCENT BAR ===== */
+    .accent-bar {
+      height: 5px;
+      background: var(--orange);
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      background: var(--green-dark);
+      padding: 28px 60px 20px;
+      color: var(--white);
+      border-bottom: 5px solid var(--orange);
+    }
+    .section-header h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .section-header .en {
+      font-size: 13px;
+      font-style: italic;
+      opacity: 0.75;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      min-height: 540px;
+    }
+    .hero-left {
+      background: var(--green-dark);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 50px;
+      text-align: center;
+      gap: 18px;
+      border-right: 6px solid var(--orange);
+    }
+    .hero-left .catchphrase {
+      font-size: 14px;
+      font-style: italic;
+      opacity: 0.85;
+      letter-spacing: 3px;
+    }
+    .hero-left .store-name {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+    .hero-left .brand-en {
+      color: var(--orange);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 4px;
+    }
+    .hero-left .oval {
+      width: 220px;
+      height: 300px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 30px;
+      position: relative;
+    }
+    .hero-left .oval::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+    }
+    .hero-left .divider {
+      width: 120px;
+      height: 1px;
+      background: rgba(255,255,255,0.4);
+    }
+    .hero-left .company {
+      font-size: 12px;
+      opacity: 0.75;
+      letter-spacing: 1px;
+    }
+
+    .hero-right {
+      background: var(--green-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 80px;
+      gap: 20px;
+    }
+    .hero-right .label {
+      font-size: 13px;
+      color: var(--green-dark);
+      letter-spacing: 1px;
+    }
+    .hero-right .divider-line {
+      width: 100%;
+      height: 2px;
+      background: var(--green-dark);
+    }
+    .hero-right h1 {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--green-dark);
+      line-height: 1.4;
+      letter-spacing: 2px;
+    }
+    .hero-right .tagline {
+      font-size: 18px;
+      color: var(--green-mid);
+    }
+
+    /* hero footer bar */
+    .hero-footer {
+      background: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== MISSION ===== */
+    #mission { background: var(--white); }
+    .mission-body { padding: 60px; max-width: 1100px; margin: 0 auto; }
+
+    .yoi-box {
+      background: var(--green-light);
+      border: 1px solid #b2dfb2;
+      border-radius: 4px;
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .yoi-letters {
+      display: flex;
+      gap: 48px;
+      align-items: baseline;
+    }
+    .yoi-item .initial {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--green-dark);
+      font-style: italic;
+      line-height: 1;
+    }
+    .yoi-item .word {
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--green-mid);
+      letter-spacing: 1px;
+    }
+    .yoi-eq {
+      font-size: 36px;
+      color: var(--text-dark);
+      font-weight: 300;
+    }
+    .yoi-meaning {
+      font-size: 22px;
+      color: var(--green-dark);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .mission-dividers {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 32px;
+    }
+    .mission-dividers .line1 { height: 3px; background: var(--green-dark); }
+    .mission-dividers .line2 { height: 1px; background: var(--green-mid); }
+
+    .mission-text-center {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .mission-text-center .main-text {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--green-dark);
+      line-height: 1.6;
+      letter-spacing: 2px;
+    }
+
+    .mission-description {
+      text-align: center;
+      font-size: 15px;
+      color: var(--text-mid);
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== SERVICES (3つの柱) ===== */
+    #services { background: var(--white); }
+    .services-body {
+      padding: 50px 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--green-light);
+      border: 1px solid #b2dfb2;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .service-card-header {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .service-num {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .service-title-block .category {
+      font-size: 11px;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+    .service-title-block .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .service-card-body { padding: 20px 22px; }
+    .service-subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #b2dfb2;
+    }
+    .service-list { list-style: none; padding: 0; }
+    .service-list li {
+      font-size: 13px;
+      color: var(--text-mid);
+      padding: 4px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+    .service-list li::before {
+      content: '◆';
+      position: absolute;
+      left: 0;
+      color: var(--green-dark);
+      font-size: 10px;
+      top: 6px;
+    }
+    .service-list .sub-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-mid);
+      padding-left: 0;
+      margin-top: 10px;
+      padding-top: 4px;
+    }
+    .service-list .sub-heading::before { display: none; }
+    .service-list .sub-heading .arrow { color: var(--green-dark); }
+    .service-list .indent {
+      padding-left: 28px;
+      font-size: 12px;
+    }
+    .service-list .indent::before { left: 14px; color: transparent; content: ''; }
+
+    /* ===== PROPOSALS ===== */
+    #proposals { background: var(--white); }
+    .proposals-body {
+      padding: 50px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .proposal-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      border: 1px solid #b2dfb2;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--green-light);
+    }
+    .proposal-num {
+      background: var(--green-dark);
+      color: var(--white);
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .proposal-content { padding: 20px 28px; }
+    .proposal-content h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .proposal-content p { font-size: 14px; color: var(--text-mid); line-height: 1.8; }
+
+    /* ===== COMPARISON ===== */
+    #comparison { background: var(--white); }
+    .comparison-body {
+      padding: 50px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .compare-box { border-radius: 4px; overflow: hidden; }
+    .compare-box-header {
+      padding: 14px 24px;
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .compare-box.before .compare-box-header { background: var(--red); }
+    .compare-box.after  .compare-box-header { background: var(--green-dark); }
+    .compare-box.before { background: var(--red-light); border: 1px solid #e8a8a8; }
+    .compare-box.after  { background: var(--green-light); border: 1px solid #b2dfb2; }
+    .compare-box-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .compare-item h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    .compare-box.before .compare-item h4 { color: var(--red); }
+    .compare-box.after  .compare-item h4 { color: var(--green-dark); }
+    .compare-item p { font-size: 13px; color: var(--text-mid); }
+
+    .compare-box.before .compare-item h4::before { content: '■ '; }
+    .compare-box.after  .compare-item h4::before { content: '◆ '; }
+
+    .compare-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: var(--green-dark);
+      padding: 0 8px;
+    }
+
+    /* ===== CONTACT / INFO ===== */
+    #contact {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 60px;
+      text-align: center;
+    }
+    #contact h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .contact-item .label {
+      font-size: 12px;
+      opacity: 0.7;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .contact-item .value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .contact-address {
+      font-size: 14px;
+      opacity: 0.85;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-dark);
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding: 16px 40px;
+      text-align: center;
+      color: rgba(255,255,255,0.75);
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: 1px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; border-bottom: 6px solid var(--orange); }
+      .hero-right h1 { font-size: 32px; }
+      .services-body { grid-template-columns: 1fr; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .compare-arrow { transform: rotate(90deg); }
+      .section-header { padding: 20px 24px 16px; }
+      .section-header h2 { font-size: 26px; }
+      .mission-body, .proposals-body, .comparison-body { padding: 40px 24px; }
+      .hero-right { padding: 40px 28px; }
+      nav { display: none; }
+      .yoi-letters { gap: 20px; flex-wrap: wrap; }
+      .yoi-box { padding: 20px; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-logo">
+      <span class="brand">みんなの薬局 白井冨士店</span>
+      <span class="sub">YOIファーマシー株式会社</span>
+    </div>
+    <nav>
+      <a href="#mission">ミッション</a>
+      <a href="#services">事業内容</a>
+      <a href="#proposals">ご提案</a>
+      <a href="#comparison">負担軽減</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="oval">
+        <span class="catchphrase">みんなの薬局</span>
+        <h2 class="store-name">白井冨士店</h2>
+        <span class="brand-en">YOI PHARMACY</span>
+        <div class="divider"></div>
+        <span class="company">YOIファーマシー株式会社</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <p class="label">会社案内・サービス紹介</p>
+      <div class="divider-line"></div>
+      <h1>医療と介護をつなぐ<br>地域連携の接点として</h1>
+      <p class="tagline">最良の薬局サービスをご提供します</p>
+    </div>
+  </section>
+  <div class="hero-footer">
+    千葉県白井市冨士118-4 &nbsp;TEL：047-497-8744 &nbsp;FAX：047-497-8745
+  </div>
+
+  <!-- ===== MISSION ===== -->
+  <section id="mission">
+    <div class="section-header">
+      <h2>Mission</h2>
+      <p class="en">私たちのミッション</p>
+    </div>
+    <div class="mission-body">
+      <div class="yoi-box">
+        <div class="yoi-letters">
+          <div class="yoi-item">
+            <span class="initial">Y</span><span class="word">our</span>
+          </div>
+          <div class="yoi-item">
+            <span class="initial">O</span><span class="word">ptimal</span>
+          </div>
+          <div class="yoi-item">
+            <span class="initial">I</span><span class="word">nterface</span>
+          </div>
+        </div>
+        <span class="yoi-eq">＝</span>
+        <span class="yoi-meaning">あなたにとって最適な接点</span>
+      </div>
+
+      <div class="mission-dividers">
+        <div class="line1"></div>
+        <div class="line2"></div>
+      </div>
+
+      <div class="mission-text-center">
+        <p class="main-text">
+          医療と介護をつなぎ、みなさまにとって<br>
+          安心で最良な&nbsp;地域連携の接点となること
+        </p>
+      </div>
+
+      <div class="mission-dividers">
+        <div class="line2"></div>
+        <div class="line1"></div>
+      </div>
+
+      <p class="mission-description">
+        在宅医療・介護の現場で、薬剤師の専門性を活かし、患者様・ご入居者様の安全と安心を守ります。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="section-header">
+      <h2>事業の３つの柱</h2>
+      <p class="en">Our Three Core Services</p>
+    </div>
+    <div class="services-body">
+
+      <!-- 01 -->
+      <div class="service-card">
+        <div class="service-card-header">
+          <span class="service-num">01</span>
+          <div class="service-title-block">
+            <p class="category">施設専門</p>
+            <p class="title">調剤薬局の運営</p>
+          </div>
+        </div>
+        <div class="service-card-body">
+          <p class="service-subtitle">介護施設に特化した専門薬局</p>
+          <ul class="service-list">
+            <li>有料老人ホーム・グループホームへの対応</li>
+            <li>最新調剤機器・無菌調剤の導入</li>
+            <li>介護施設経験スタッフ在籍</li>
+            <li>現在4施設・200名を応需</li>
+            <li>服薬時点毎・フロア毎の納品</li>
+            <li>誤薬防止システム導入</li>
+            <li>お薬代の口座引き落とし対応</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="service-card">
+        <div class="service-card-header">
+          <span class="service-num">02</span>
+          <div class="service-title-block">
+            <p class="category">訪問調剤サービス</p>
+            <p class="title">のサポート</p>
+          </div>
+        </div>
+        <div class="service-card-body">
+          <p class="service-subtitle">医療機関・薬局向けサポート</p>
+          <ul class="service-list">
+            <li class="sub-heading"><span class="arrow">▶</span> 訪問診療へのサポート</li>
+            <li class="indent">介護施設への営業代行</li>
+            <li class="indent">後方支援病院との連携サポート</li>
+            <li class="indent">パートナー薬局の紹介</li>
+            <li class="sub-heading"><span class="arrow">▶</span> 訪問歯科へのサポート</li>
+            <li class="indent">介護施設への営業代行</li>
+            <li class="indent">口腔ケア・嚥下評価の提案</li>
+            <li class="sub-heading"><span class="arrow">▶</span> 調剤薬局へのサポート</li>
+            <li class="indent">施設への薬剤管理方法の提案</li>
+            <li class="indent">導入支援・運営サポート</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="service-card">
+        <div class="service-card-header">
+          <span class="service-num">03</span>
+          <div class="service-title-block">
+            <p class="category">介護施設向け</p>
+            <p class="title">医療連携サポート</p>
+          </div>
+        </div>
+        <div class="service-card-body">
+          <p class="service-subtitle">施設と医療をつなぐ橋渡し</p>
+          <ul class="service-list">
+            <li class="sub-heading"><span class="arrow">▶</span> 医療機関・薬局の選定支援</li>
+            <li class="indent">施設要望に合わせた選定サポート</li>
+            <li class="sub-heading"><span class="arrow">▶</span> 施設内医療体制サポート</li>
+            <li class="indent">感染対策のアドバイス</li>
+            <li class="indent">誤薬防止の取り組み支援</li>
+            <li class="indent">入退院連携の支援</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PROPOSALS ===== -->
+  <section id="proposals">
+    <div class="section-header">
+      <h2>みんなの薬局 白井冨士店からのご提案</h2>
+      <p class="en">介護施設の皆様の課題を解決する3つのサービス</p>
+    </div>
+    <div class="proposals-body">
+
+      <div class="proposal-item">
+        <div class="proposal-num">1</div>
+        <div class="proposal-content">
+          <h3>服薬時点毎・フロア毎のお薬納品</h3>
+          <p>お薬を服薬する前までのセットを薬局側で対応することで、看護師様・介護士様の業務負担を大幅に軽減します。各施設様の管理方法に合わせた柔軟な対応が可能です。</p>
+        </div>
+      </div>
+
+      <div class="proposal-item">
+        <div class="proposal-num">2</div>
+        <div class="proposal-content">
+          <h3>三点照合システムによるバーコード認証（服やっくん）</h3>
+          <p>「誰が」「誰に」「どれを」をバーコードで照合。渡し間違いを防止し、安全かつ効率的な服薬介助を実現します。外国人労働者の方にもわかりやすい手順で使用可能です。</p>
+        </div>
+      </div>
+
+      <div class="proposal-item">
+        <div class="proposal-num">3</div>
+        <div class="proposal-content">
+          <h3>お薬代の口座引き落とし対応</h3>
+          <p>処方薬費用を薬局より一括請求・口座引き落としで対応。施設スタッフ様の請求業務の負担を大幅に軽減します。代金立替対応から引落対応への切り替えも丁寧にサポートします。</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== COMPARISON ===== -->
+  <section id="comparison">
+    <div class="section-header">
+      <h2>看護師・介護職員の負担軽減</h2>
+      <p class="en">お薬の納品・管理方法のご提案</p>
+    </div>
+    <div class="comparison-body">
+      <div class="comparison-grid">
+
+        <div class="compare-box before">
+          <div class="compare-box-header">従来の方法（施設側の負担）</div>
+          <div class="compare-box-body">
+            <div class="compare-item">
+              <h4>大量のお薬を施設で仕分け</h4>
+              <p>患者様ごと・時間ごとに看護師が手作業でセット</p>
+            </div>
+            <div class="compare-item">
+              <h4>人的ミスのリスク</h4>
+              <p>誤薬・取り間違えが発生しやすい環境</p>
+            </div>
+            <div class="compare-item">
+              <h4>時間と労力の消耗</h4>
+              <p>本来の介護・看護業務の時間が圧迫される</p>
+            </div>
+            <div class="compare-item">
+              <h4>夜間の頓服薬管理が煩雑</h4>
+              <p>各フロアへの持参・確認に時間がかかる</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-box after">
+          <div class="compare-box-header">YOI薬局のご提案（負担を大幅軽減）</div>
+          <div class="compare-box-body">
+            <div class="compare-item">
+              <h4>服薬時点毎・フロア毎に納品</h4>
+              <p>朝・昼・夕・就寝前を箱単位で納品</p>
+            </div>
+            <div class="compare-item">
+              <h4>薬局側でセット完了して届ける</h4>
+              <p>服薬前の準備を薬局が代行</p>
+            </div>
+            <div class="compare-item">
+              <h4>頓服薬はファイルで管理</h4>
+              <p>夜間の各フロア管理に最適なファイル納品</p>
+            </div>
+            <div class="compare-item">
+              <h4>施設看護師の役割は確認のみ</h4>
+              <p>業務効率化で本来の看護・介護に集中できる</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2>お問い合わせ・アクセス</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <p class="label">TEL</p>
+        <p class="value">047-497-8744</p>
+      </div>
+      <div class="contact-item">
+        <p class="label">FAX</p>
+        <p class="value">047-497-8745</p>
+      </div>
+    </div>
+    <p class="contact-address">千葉県白井市冨士118-4</p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    YOIファーマシー株式会社 &nbsp;みんなの薬局&nbsp; 白井冨士店
+  </footer>
+
+</body>
+</html>
