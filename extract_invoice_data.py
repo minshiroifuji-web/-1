@@ -21,14 +21,17 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
-from googleapiclient.http import MediaIoBaseDownload
+from googleapiclient.http import MediaIoBaseDownload, MediaIoBaseUpload
 
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-# Google Drive API スコープ（読み取り専用）
-SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
+# Google Drive API スコープ（読み取り＋ファイル作成）
+SCOPES = [
+    "https://www.googleapis.com/auth/drive.readonly",
+    "https://www.googleapis.com/auth/drive.file",
+]
 
 # フォルダ階層
 FOLDER_PATH = ["仕入伝票フォルダ", "スズケン", "26.4月分"]
@@ -385,10 +388,59 @@ def create_excel(all_data: list[dict], output_path: str):
           number_format="#,##0")
     ws_summary.row_dimensions[summary_row].height = 20
 
+    # ローカル保存
     wb.save(output_path)
-    print(f"\n[完了] Excelファイルを保存しました: {output_path}")
+
+    # Drive アップロード用にバイト列も返す
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+
     print(f"  伝票件数: {len(all_data)} 件")
     print(f"  合計仕入金額: ¥{grand_total:,}")
+    return buf.getvalue()
+
+
+# ─────────────────────────────────────────────
+# Google Drive へ Excel をアップロード
+# ─────────────────────────────────────────────
+
+def upload_excel_to_drive(service, file_name: str, excel_bytes: bytes, folder_id: str) -> str:
+    """Excel ファイルを指定フォルダにアップロードし、ファイル ID を返す。
+    同名ファイルが既に存在する場合は上書き（新バージョンに更新）する。
+    """
+    mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    media = MediaIoBaseUpload(io.BytesIO(excel_bytes), mimetype=mime, resumable=False)
+
+    # 既存ファイルを検索
+    query = (
+        f"name = '{file_name}' "
+        f"and mimeType = '{mime}' "
+        f"and '{folder_id}' in parents "
+        f"and trashed = false"
+    )
+    existing = service.files().list(q=query, fields="files(id, name)").execute().get("files", [])
+
+    if existing:
+        # 既存ファイルを更新
+        file_id = existing[0]["id"]
+        service.files().update(
+            fileId=file_id,
+            media_body=media,
+        ).execute()
+        print(f"  既存ファイルを更新しました (ID: {file_id})")
+    else:
+        # 新規アップロード
+        metadata = {"name": file_name, "parents": [folder_id]}
+        result = service.files().create(
+            body=metadata,
+            media_body=media,
+            fields="id",
+        ).execute()
+        file_id = result["id"]
+        print(f"  新規アップロードしました (ID: {file_id})")
+
+    return file_id
 
 
 # ─────────────────────────────────────────────
@@ -406,17 +458,17 @@ def main():
     claude = anthropic.Anthropic(api_key=api_key)
 
     # Google Drive 認証
-    print("[1/4] Google Drive に認証中...")
+    print("[1/5] Google Drive に認証中...")
     service = authenticate_drive()
     print("  認証成功\n")
 
     # フォルダ解決
-    print(f"[2/4] フォルダを探しています: {' → '.join(FOLDER_PATH)}")
+    print(f"[2/5] フォルダを探しています: {' → '.join(FOLDER_PATH)}")
     target_folder_id = resolve_folder_path(service, FOLDER_PATH)
     print(f"  対象フォルダID: {target_folder_id}\n")
 
     # 画像一覧取得
-    print("[3/4] 画像ファイルを取得中...")
+    print("[3/5] 画像ファイルを取得中...")
     images = list_images(service, target_folder_id)
     if not images:
         print("  [警告] 画像ファイルが見つかりませんでした。")
@@ -424,7 +476,7 @@ def main():
     print(f"  {len(images)} 件の画像が見つかりました\n")
 
     # 各画像を処理
-    print("[4/4] 画像を読み取り、仕入データを抽出中...")
+    print("[4/5] 画像を読み取り、仕入データを抽出中...")
     all_data = []
     for i, img_file in enumerate(images, start=1):
         name = img_file["name"]
@@ -442,8 +494,17 @@ def main():
 
         all_data.append({"file_name": name, "data": data})
 
-    # Excel 出力
-    create_excel(all_data, OUTPUT_EXCEL)
+    # Excel 出力（ローカル保存 + バイト列取得）
+    print("\n[5/5] Excelファイルを生成・アップロード中...")
+    excel_bytes = create_excel(all_data, OUTPUT_EXCEL)
+
+    # Google Drive の同フォルダへアップロード
+    file_id = upload_excel_to_drive(service, OUTPUT_EXCEL, excel_bytes, target_folder_id)
+    print(f"\n[完了] Google Drive にアップロードしました")
+    print(f"  保存先: {' → '.join(FOLDER_PATH)}")
+    print(f"  ファイル名: {OUTPUT_EXCEL}")
+    print(f"  ファイルID: {file_id}")
+    print(f"  ローカルコピー: {OUTPUT_EXCEL}")
 
 
 if __name__ == "__main__":
